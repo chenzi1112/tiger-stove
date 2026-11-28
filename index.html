@@ -21,10 +21,11 @@
 <link rel="preload" href="./welcome-art.webp" as="image" type="image/webp">
 <style>html{background:#0b1514}#welcome{display:none}.welcome-pending #welcome,.welcome-revealing #welcome{z-index:50;color:#ede5d5;background:#0b1514;display:grid;position:fixed;inset:0;overflow:auto}.welcome-pending .gallery-header,.welcome-pending #collection{visibility:hidden}.welcome-pending body,.welcome-revealing body{overflow:hidden}</style>
 <script>if("serviceWorker" in navigator && self.isSecureContext)addEventListener("load", function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});</script>
-  <script type="module" crossorigin src="./assets/main-a6lCAos8.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/RoomEnvironment-BuTPx0qx.js">
-  <link rel="modulepreload" crossorigin href="./assets/museum-lighting-BMyw2q5t.js">
+  <script type="module" crossorigin src="./assets/main-CWAVsdBf.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/RoomEnvironment-uwAf6H-J.js">
+  <link rel="modulepreload" crossorigin href="./assets/museum-lighting-BeQoIuQh.js">
   <link rel="modulepreload" crossorigin href="./assets/guardian-layout-fktwi5FC.js">
+  <link rel="stylesheet" crossorigin href="./assets/RoomEnvironment-C-5DDag5.css">
   <link rel="stylesheet" crossorigin href="./assets/museum-lighting-CAwsg_OT.css">
   <link rel="stylesheet" crossorigin href="./assets/main-DNqi5KdE.css">
 </head>
@@ -50,7 +51,7 @@
 <header class="gallery-header"><a class="gallery-brand" href="./index.html"><span>晋阳考古</span>・数字展厅</a><nav aria-label="展厅导航"><a href="#collection" aria-current="page">文物转盘</a><button id="workshop-open">互动工坊</button><button id="about-open">关于展厅</button></nav></header>
 <main id="collection">
 <div class="gallery-atmosphere" aria-hidden="true"></div>
-<div class="gallery-intro"><h1>转动之间，遇见晋阳</h1><p><i aria-hidden="true"></i>选择一件文物，开启三维探索</p></div>
+<div class="gallery-intro"><h1>转动之间，<span class="heading-accent">遇见晋阳</span></h1><p><i aria-hidden="true"></i>选择一件文物，开启三维探索</p></div>
 <div id="gallery-stage"><canvas id="gallery-canvas" aria-label="文物三维转盘，可通过下方按钮切换文物"></canvas><div id="platform-labels"></div></div>
 <button id="previous" class="carousel-arrow previous" aria-label="上一件文物">←</button><button id="next" class="carousel-arrow next" aria-label="下一件文物">→</button>
 <section class="selection-info" aria-live="polite" aria-atomic="true"><p class="selection-kicker">青铜器物专题</p><h2 id="artifact-title">鸟尊</h2><p id="artifact-line">青铜凝羽，一尊生姿</p><a id="enter-artifact" href="./bird.html" class="enter-artifact">进入专题 <span aria-hidden="true">⟶</span></a></section>

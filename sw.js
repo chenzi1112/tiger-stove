@@ -1,6 +1,6 @@
 // 晋阳考古・数字展厅 —— 离线/秒开缓存
 // 模型与静态资源走 cache-first；页面走 network-first，保证发版后能拿到新 HTML。
-const VERSION = 'v2';
+const VERSION = 'v3';
 const ASSETS = `jinyang-assets-${VERSION}`;
 const PAGES = `jinyang-pages-${VERSION}`;
 const PRECACHE = [
@@ -34,6 +34,8 @@ const isMutableAsset = url =>
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
+  // 音视频用 Range 分段请求，交给浏览器自己处理，避免把 206 片段当成完整文件缓存
+  if (request.headers.has('range')) return;
   const url = new URL(request.url);
   if (url.origin !== location.origin) return;
 
@@ -47,7 +49,7 @@ async function cacheFirst(request) {
   const hit = await cache.match(request, { ignoreSearch: false });
   if (hit) return hit;
   const response = await fetch(request);
-  if (response.ok && response.type === 'basic') cache.put(request, response.clone()).catch(() => {});
+  if (response.status === 200 && response.type === 'basic') cache.put(request, response.clone()).catch(() => {});
   return response;
 }
 
@@ -56,7 +58,7 @@ async function staleWhileRevalidate(request) {
   const hit = await cache.match(request);
   const network = fetch(request)
     .then(response => {
-      if (response.ok && response.type === 'basic') cache.put(request, response.clone()).catch(() => {});
+      if (response.status === 200 && response.type === 'basic') cache.put(request, response.clone()).catch(() => {});
       return response;
     })
     .catch(() => null);
