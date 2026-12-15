@@ -8,9 +8,24 @@ if($('#story')){
   shortcut.className='shortcut'
   shortcut.href=gameLink(id);shortcut.textContent=item.game+' ↗'
   copy.append(shortcut)
+  const quality=document.createElement('a')
+  const target=new URL(location.href)
+  const hd=target.searchParams.get('quality')==='hd'
+  if(hd)target.searchParams.delete('quality')
+  else target.searchParams.set('quality','hd')
+  target.hash='home'
+  quality.href=target.href
+  quality.className='quality'
+  quality.textContent=hd?'返回流畅版':'查看高清模型'
+  quality.title=hd?'切换至轻量模型':'加载更多纹理与形制细节'
+  $('#home .eyebrow').append(quality)
+  const loading=$('#loading')
+  const pending=()=>document.body.classList.toggle('waiting-3d',!loading.classList.contains('done'))
+  new MutationObserver(pending).observe(loading,{attributes:true,attributeFilter:['class']})
+  pending()
   const link=document.createElement('a')
   link.href='./'+next.id+'.html';link.className='next-room'
-  link.innerHTML='<img src="./night/'+next.id+'.webp" alt="">下一展厅　'+next.name+' ⟶'
+  link.innerHTML='<img src="./night/'+next.id+'-tiny.webp" alt="">下一展厅　'+next.name+' ⟶'
   $('#closing .copy').append(link)
   const arrow=$('#scroll-hint span')
   const nav=$('nav')

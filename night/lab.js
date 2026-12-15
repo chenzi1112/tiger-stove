@@ -64,7 +64,7 @@ async function begin(i){
  document.body.dataset.current=item.id
  message('正在读取本关参考图…')
  try{
-  if(!gl){const {viewer}=await import('./viewer.js');gl=viewer(canvas);scope=gl.optics()}
+  if(!gl){const {viewer}=await import('./viewer.js?v=fast1');gl=viewer(canvas);scope=gl.optics()}
   scope.sideLight(false);$('#rake').setAttribute('aria-pressed','false')
   const model=await gl.load(item.id)
   sample.src=scope.make(model,hunt?item:{...item,pose:goal,spot:null,crop:null})

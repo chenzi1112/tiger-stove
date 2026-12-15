@@ -3,7 +3,7 @@
 body[data-museum-room=tiger]{--shade:#211411;--tint:sepia(.35) saturate(1.32)}
 body[data-museum-room=guardians]{--shade:#091320;--tint:hue-rotate(18deg)}
 [data-museum-ui=topic] .atmosphere{background:var(--shade)}
-.atmosphere:before,#viewer:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0314166b,transparent 70%),linear-gradient(0deg,#020e1180,transparent 24%),url(palace.webp) center/100% 100%;opacity:.86;filter:var(--tint,none);pointer-events:none;transition:opacity .75s}
+.atmosphere:before,#viewer:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0314166b,transparent 70%),linear-gradient(0deg,#020e1180,transparent 24%),url(palace-screen.webp) center/100% 100%;opacity:.86;filter:var(--tint,none);pointer-events:none;transition:opacity .75s}
 :is([data-position=detail],[data-position=value],[data-position=culture],.inspecting) .atmosphere:before{opacity:.37}
 .atmosphere .halo{background:radial-gradient(ellipse,#e9d98b21,transparent 66%)}
 .dust{position:fixed;inset:0;pointer-events:none;overflow:hidden}
@@ -77,4 +77,20 @@ html[data-museum-ui=game] .game-panel{padding:18px}
  [data-position=home]:not(.inspecting) .atmosphere:after{bottom:10%;left:14%;width:72%;height:8%}
  #story .next-room,#story .about-link{margin:6px 0}
  #story #home .copy .button{min-height:44px;font-size:15px;padding:7px 19px}
+}
+#story #home .eyebrow .quality{font:14px/1.35 "Songti SC",serif;letter-spacing:1px;border-bottom:1px solid #dbbe7e88;color:#ffe1a8;padding:5px 0;white-space:nowrap}
+#loading:has(.room-preview){pointer-events:none;gap:7px;top:50%;left:68%;color:#ffe0af;text-shadow:0 1px 5px #031918}
+#loading .room-preview{width:min(43vw,57svh);height:min(43vw,57svh);object-fit:contain}
+#loading #retry{pointer-events:auto;background:#051a19}
+body:has(.room-preview):has(#loading:not(.done)) #scene{visibility:hidden}
+body[data-position]:not([data-position=home]) #loading:has(.room-preview){top:auto;bottom:80px;left:50%;transform:translateX(-50%);background:#061816dc;padding:10px}
+body[data-position]:not([data-position=home]) .room-preview{display:none}
+@media(max-width:760px){
+ #story #home .eyebrow .quality{font-size:12px;letter-spacing:0}
+ #loading:has(.room-preview){left:50%;top:65%;gap:4px;letter-spacing:1px}
+ #loading .room-preview{width:min(74vw,32svh);height:min(74vw,32svh)}
+}
+@media(max-height:700px) and (max-width:760px){
+ #loading:has(.room-preview){top:69%}
+ #loading .room-preview{height:23svh}
 }

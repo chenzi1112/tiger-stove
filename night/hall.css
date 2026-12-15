@@ -3,7 +3,7 @@
 *{box-sizing:border-box}
 body{margin:0;isolation:isolate;min-height:100svh}
 body::before,.dust{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2}
-body::before{background:linear-gradient(180deg,#031113ab,transparent 21%,transparent 63%,#031315b5 85%,#041518 100%),linear-gradient(90deg,#00101283,transparent 70%),url(valley.webp) center/100% 100% no-repeat;transition:filter .8s}
+body::before{background:linear-gradient(180deg,#031113ab,transparent 21%,transparent 63%,#031315b5 85%,#041518 100%),linear-gradient(90deg,#00101283,transparent 70%),url(valley-screen.webp) center/100% 100% no-repeat;transition:filter .8s}
 body[data-current=tiger]::before{filter:sepia(.36) hue-rotate(-22deg)}
 body[data-current=guardians]::before{filter:hue-rotate(29deg) saturate(.8)}
 a,button{font:inherit;color:inherit;cursor:pointer;text-decoration:none;background:none;border:0;padding:0;transition:color .25s,background-color .25s,border-color .25s,filter .25s}
@@ -76,7 +76,7 @@ html[data-museum-ui] body .primary:is(#enter,#advance,#proceed):hover{color:#221
 #prev,#next{border:1px solid #e1c18787;border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
 #prev:after,#next:after{content:"";border:solid var(--gold);border-width:1px 1px 0 0;width:10px;height:10px;transform:translateX(-2px) rotate(45deg)}
 #prev:after{transform:translateX(2px) rotate(-135deg)}
-dialog{width:min(90vw,540px);border:1px solid #ddbf7b;background:linear-gradient(#102d29ed,#051919f7),url(valley.webp) center/cover;color:#fae6bc;padding:42px;box-shadow:inset 0 0 0 5px #10231e,inset 0 0 0 6px #c9a87466;text-align:left;max-height:90svh}
+dialog{width:min(90vw,540px);border:1px solid #ddbf7b;background:linear-gradient(#102d29ed,#051919f7),url(valley-screen.webp) center/cover;color:#fae6bc;padding:42px;box-shadow:inset 0 0 0 5px #10231e,inset 0 0 0 6px #c9a87466;text-align:left;max-height:90svh}
 dialog::backdrop{background:#001015b5;backdrop-filter:blur(7px)}
 dialog[open]{animation:reveal .38s ease-out}
 @keyframes reveal{from{opacity:0;translate:0 12px}}
@@ -173,3 +173,16 @@ html[data-museum-ui] #panel-title,html[data-museum-ui] #outcome{font-family:Brus
 @media(max-width:1100px){.home .mast nav{gap:1.9vw;font-size:15px}}
 @media(max-width:800px){.home .mast nav{gap:0;font-size:clamp(12px,3.6vw,15px)}#lab:before{bottom:2px}}
 @media(max-height:510px) and (orientation:landscape){.home .mast nav{font-size:12px}}
+
+@font-face{font-family:HallTitle;src:url(title.woff) format('woff');font-display:swap}
+.home .name h1,.home em,html[data-museum-ui] .home #panel-title{font-family:HallTitle,var(--serif)}
+.home .shimmer{font-variant-numeric:tabular-nums;color:#f8e5bd}
+.home #loading button{color:#ffe3ab;border-bottom:1px solid #d3b27980;padding:4px}
+.home #panel .view-art{display:block;width:100%;padding:11px 0;color:var(--gold);border:1px solid var(--hair);margin:18px auto;font-size:16px}
+#panel.poster-mode{padding:12px 22px 18px;width:min(95vw,600px);max-height:96svh}
+#panel.poster-mode #panel-title{font-size:30px;margin:4px 0}
+.versions{display:flex;justify-content:center;gap:28px;font-size:14px}
+.versions button{padding:7px 2px;color:#c3c6bd;letter-spacing:.14em}
+.versions [aria-pressed=true]{color:#ffdc92;border-bottom:1px solid currentColor}
+#art{display:block;width:min(100%,45svh);height:auto;margin:14px auto;object-fit:contain}
+#save-art{display:inline-block;color:var(--gold);padding:4px 16px;letter-spacing:.12em}

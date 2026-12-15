@@ -4,11 +4,14 @@ dust()
 const params=new URLSearchParams(location.search)
 let index=Math.max(0,exhibits.findIndex(x=>x.id===params.get('select')))
 const object=$('#object'),panel=$('#panel'),scene=$('.view'),fallback=$('.fallback')
-let gl,live=false,spin=false,drag=null,last=0,rotationFrame,active,queue=[]
+let gl,live=false,spin=false,drag=null,last=0,rotationFrame,active,request,viewerModule
+const manual=navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType)
+const files={bird:'bird-zun',tiger:'tiger-stove',guardians:'guardians'}
+const icon=id=>globalThis.exhibitIcons?.[id]||'./night/'+id+'-tiny.webp'
 const ready=new Set(),failed=new Set()
 const tabs=exhibits.map((item,i)=>{
  const btn=document.createElement('button')
- btn.innerHTML='<img alt="" src="./night/'+item.id+'.webp"><span><small>'+item.era+'</small>'+item.name+'</span>'
+ btn.innerHTML='<img alt="" src="'+icon(item.id)+'"><span><small>'+item.era+'</small>'+item.name+'</span>'
  btn.onclick=()=>choose(i);$('#tabs').append(btn);return btn
 })
 function choose(n,start=false){
@@ -22,39 +25,72 @@ function choose(n,start=false){
  $('h2').textContent=item.line;$('#story').textContent=item.story
  $('#enter').href='./'+item.id+'.html';$('.play').href=gameLink(item.id);$('.play span').textContent=item.game
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)))
- fallback.src='./night/'+active+'.webp';fallback.alt=item.name
+ fallback.src=icon(item.id);fallback.alt=item.name
+ const preview=new Image()
+ preview.fetchPriority='high'
+ preview.onload=()=>{if(active===item.id)fallback.src=preview.src}
+ preview.src='./night/'+item.id+'-preview.webp'
  if(!start){
   const url=new URL(location.href);url.searchParams.set('select',active);history.replaceState(null,'',url)
   if(!motion.matches)for(const el of [object,$('#intro')])el.animate([{opacity:.15,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:510,easing:'ease-out'})
  }
+ request?.abort()
  live=false;drag=null;setSpin(false);paint()
- if(gl&&!ready.has(active)&&!failed.has(active))enqueue(active,true)
+ if(!manual&&!panel.open&&!live&&!failed.has(active))loadActive()
 }
 function paint(){
- const ok=ready.has(active)&&!!gl
- if(ok)gl.show(active,object.clientWidth,object.clientHeight)
- live=ok
- scene.classList.toggle('live',ok)
- $('#loading').hidden=ok
- $('#loading').innerHTML=failed.has(active)?'静态预览　<button id="retry">重试三维</button>':'正在载入三维文物'
- if($('#retry'))$('#retry').onclick=()=>{if(!gl)return location.reload();failed.delete(active);paint();enqueue(active,true)}
+ live=ready.has(active)&&!!gl
+ if(live)gl.show(active,object.clientWidth,object.clientHeight)
+ scene.classList.toggle('live',live)
+ const status=$('#loading')
+ status.hidden=live
+ if(live)return
+ if(manual||failed.has(active)){
+  status.innerHTML='<button id="retry">'+(failed.has(active)?'重试三维':'轻触查看三维')+' ↻</button>'
+  $('#retry').onclick=()=>loadActive()
+ }else status.textContent='正在准备三维视图'
 }
-let loading=false
-function enqueue(id,urgent=false){
+async function loadActive(){
+ const id=active
  if(ready.has(id))return
- queue=queue.filter(x=>x!==id)
- if(urgent)queue.unshift(id);else queue.push(id)
- if(!loading)pump()
-}
-async function pump(){
- loading=true
- while(queue.length){
-  const id=queue.shift()
-  if(ready.has(id))continue
-  try{await gl.load(id);ready.add(id)}catch(e){failed.add(id);console.warn(e)}
-  if(active===id)paint()
+ request?.abort()
+ const controller=request=new AbortController(),signal=controller.signal
+ const status=$('#loading')
+ failed.delete(id)
+ status.innerHTML='<span class="shimmer">正在准备三维视图</span>'
+ const label=status.firstChild
+ async function read(){
+  const res=await fetch('./models/'+files[id]+'-quick.glb',{signal,priority:'low'})
+  if(!res.ok)throw Error('HTTP '+res.status)
+  const total=Number(res.headers.get('content-length'))
+  if(!res.body||!total||res.headers.get('content-encoding'))return res.arrayBuffer()
+  const reader=res.body.getReader(),chunks=[]
+  let size=0,pct=-1
+  while(true){
+   const {done,value}=await reader.read()
+   if(done)break
+   chunks.push(value);size+=value.length
+   const next=Math.min(100,Math.floor(size*100/total))
+   if(next!==pct){pct=next;label.textContent='三维视图 · '+pct+'%'}
+  }
+  const bytes=new Uint8Array(size)
+  let offset=0
+  for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length}
+  return bytes.buffer
  }
- loading=false
+ try{
+  viewerModule??=import('./viewer.js?v=fast1').catch(e=>{viewerModule=null;throw e})
+  const [{viewer},data]=await Promise.all([viewerModule,read()])
+  if(signal.aborted)return
+  label.textContent='正在呈现纹饰'
+  gl??=viewer($('canvas'))
+  await gl.load(id,data,signal)
+  if(signal.aborted)return
+  ready.add(id);paint()
+ }catch(e){
+  if(signal.aborted)return
+  controller.abort();failed.add(id);ready.delete(id);paint();console.warn(e)
+ }
 }
 function tick(t){
  if(!spin)return
@@ -83,11 +119,35 @@ full.hidden=!document.fullscreenEnabled
 full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 document.onfullscreenchange=()=>{full.title=document.fullscreenElement?'退出全屏':'全屏展厅';full.setAttribute('aria-label',full.title)}
 function openPanel(type){
+ panel.classList.toggle('poster-mode',type==='poster')
+ if(type==='poster'){
+  $('#inside').innerHTML='<h2 id="panel-title">墨见晋阳</h2><div class="versions"><button data-art="ink">水墨写意</button><button data-art="color">古韵设色</button></div><img id="art" width="840" height="1260" alt=""><a id="save-art" download>保存海报 ↓</a>'
+  function setArt(btn){
+   const name=btn.dataset.art
+   for(const b of panel.querySelectorAll('[data-art]'))b.setAttribute('aria-pressed',String(b===btn))
+   $('#art').alt='墨见晋阳 · '+btn.textContent
+   $('#art').src='./posters/'+name+'.webp'
+   $('#save-art').href='./posters/'+name+'.jpg'
+   $('#save-art').download='墨见晋阳-'+btn.textContent+'.jpg'
+  }
+  for(const b of panel.querySelectorAll('[data-art]'))b.onclick=()=>setArt(b)
+  setArt($('[data-art]'))
+  panel.setAttribute('aria-labelledby','panel-title')
+  if(!panel.open)panel.showModal()
+  panel.scrollTop=0
+  return
+ }
  const book=type==='book',about=type==='about'
  const count=exhibits.filter(x=>earned(x.id)).length
  const title=book?'集印册':about?'关于展厅':'互动工坊'
  const desc=book?'已收集 '+count+' / 3 枚印鉴。集齐可领取夜游纪念图，记录保存在本机。':about?'从春秋青铜到北齐陶塑，跟随三组文物走近晋阳。拖动文物旋转观察，点击文物聆听模拟音色，或用方向键左右切换。':'任选一件文物，完成挑战，收集专属印鉴。'
- $('#inside').innerHTML='<div class="kicker">晋阳考古　/　数字展厅</div><h2 id="panel-title">'+title+'</h2><p>'+desc+'</p><div class="entries">'+exhibits.map(x=>'<a href="'+(about?'./'+x.id+'.html':gameLink(x.id))+'"><img alt="" src="./night/'+x.id+'.webp"><span><strong>'+(about?x.name:x.game)+'</strong><small>'+(about?x.era+' · '+x.type:x.task)+'</small></span>'+(book||earned(x.id)&&!about?'<em class="'+(earned(x.id)?'earned':'pending')+'">'+x.seal+'</em>':'⟶')+'</a>').join('')+'</div>'+(about?'<small>模型依据照片与参考图制作，未见部分存在推定。山水夜景为艺术想象。镇墓兽并列仅供形貌对照。</small>':book&&count===3?'<p>三印齐聚，晋阳夜游圆满。</p>':'')
+ $('#inside').innerHTML='<div class="kicker">晋阳考古　/　数字展厅</div><h2 id="panel-title">'+title+'</h2><p>'+desc+'</p><div class="entries">'+exhibits.map(x=>'<a href="'+(about?'./'+x.id+'.html':gameLink(x.id))+'"><img alt="" src="./night/'+x.id+'-tiny.webp"><span><strong>'+(about?x.name:x.game)+'</strong><small>'+(about?x.era+' · '+x.type:x.task)+'</small></span>'+(book||earned(x.id)&&!about?'<em class="'+(earned(x.id)?'earned':'pending')+'">'+x.seal+'</em>':'⟶')+'</a>').join('')+'</div>'+(about?'<small>模型依据照片与参考图制作，未见部分存在推定。山水夜景为艺术想象。镇墓兽并列仅供形貌对照。</small>':book&&count===3?'<p>三印齐聚，晋阳夜游圆满。</p>':'')
+ if(about){
+   const poster=document.createElement('button')
+   poster.className='view-art';poster.textContent='墨见晋阳 · 查看展览海报 ↗'
+   poster.onclick=()=>{history.replaceState(null,'','#poster');openPanel('poster')}
+   $('#inside p').after(poster)
+ }
  if(!book&&!about){
    $('.entries').insertAdjacentHTML('afterbegin',[
     ['hunt','探纹寻宝','转动五件文物，点出图中的细节。','wing'],
@@ -115,14 +175,14 @@ panel.onclick=e=>{
  if(e.target===panel&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))panel.close()
 }
 panel.onclose=()=>{
- if(['book','workshop','about'].includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search)
+ if(!manual&&!live&&!request)loadActive()
+ if(['book','workshop','about','poster'].includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search)
 }
-if(['book','workshop','about'].includes(location.hash.slice(1)))openPanel(location.hash.slice(1))
+function openHash(){
+ if(['book','workshop','about','poster'].includes(location.hash.slice(1)))openPanel(location.hash.slice(1))
+}
+addEventListener('hashchange',openHash)
+openHash()
 addEventListener('pageshow',e=>{if(e.persisted&&panel.open)panel.close()})
 choose(index,true)
 new ResizeObserver(()=>{if(live)paint()}).observe(object)
-try{
- const {viewer}=await import('./viewer.js')
- gl=viewer($('canvas'));enqueue(active)
- if(!navigator.connection?.saveData)for(const x of exhibits)if(x.id!==active)enqueue(x.id)
-}catch(e){exhibits.forEach(x=>failed.add(x.id));paint();console.warn(e)}
