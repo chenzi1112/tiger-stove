@@ -1,33 +1,46 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1514"><meta name="description" content="旋转赵卿鸟尊，循线索寻找羽纹、提梁、器盖与鸟首，完成文物细节探索。"><title>鸟尊 · 寻纹识器 — 晋阳考古</title>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#06191a">
+<title>拼羽成尊 · 赵卿鸟尊 — 晋阳考古</title>
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="晋阳考古・互动工坊">
-<meta property="og:title" content="鸟尊 · 寻纹识器 — 晋阳考古">
-<meta property="og:description" content="旋转赵卿鸟尊，循线索寻找羽纹、提梁、器盖与鸟首，完成文物细节探索。">
+<meta property="og:site_name" content="晋阳考古・数字展厅">
+<meta property="og:title" content="拼羽成尊 · 赵卿鸟尊 — 晋阳考古">
+<meta property="og:description" content="交换铜片、转动器物，拼回赵卿鸟尊的三种姿态。">
 <meta property="og:url" content="https://chenzi1112.github.io/tiger-stove/bird-game.html">
 <meta property="og:image" content="https://chenzi1112.github.io/tiger-stove/og-bird-game.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="鸟尊 · 寻纹识器 — 晋阳考古">
+<meta property="og:image:alt" content="拼羽成尊 · 赵卿鸟尊 — 晋阳考古">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="鸟尊 · 寻纹识器 — 晋阳考古">
-<meta name="twitter:description" content="旋转赵卿鸟尊，循线索寻找羽纹、提梁、器盖与鸟首，完成文物细节探索。">
+<meta name="twitter:title" content="拼羽成尊 · 赵卿鸟尊 — 晋阳考古">
+<meta name="twitter:description" content="交换铜片、转动器物，拼回赵卿鸟尊的三种姿态。">
 <meta name="twitter:image" content="https://chenzi1112.github.io/tiger-stove/og-bird-game.jpg">
-<script>if("serviceWorker" in navigator && self.isSecureContext)addEventListener("load", function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});</script>
-  <script type="module" crossorigin src="./assets/birdGame-CTk5roPk.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/RoomEnvironment-uwAf6H-J.js">
-  <link rel="modulepreload" crossorigin href="./assets/museum-lighting-BeQoIuQh.js">
-  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-DhMDfVk6.js">
-  <link rel="modulepreload" crossorigin href="./assets/game-poster-ngoFtQIe.js">
-  <link rel="stylesheet" crossorigin href="./assets/RoomEnvironment-C-5DDag5.css">
-  <link rel="stylesheet" crossorigin href="./assets/museum-lighting-CAwsg_OT.css">
-  <link rel="stylesheet" crossorigin href="./assets/game-poster-65hJFetF.css">
-</head><body data-museum-room="bird">
-<a class="skip" href="#game-panel">跳至游戏线索</a>
-<header><a class="brand" href="./index.html?select=bird"><span>晋阳考古</span>・互动工坊</a><nav aria-label="游戏导航"><a class="other-game" href="./guardians-game.html">镇墓兽游戏 ↗</a><a href="./bird.html#detail">返回鸟尊专题 ↗</a></nav></header>
-<main class="game-shell"><div class="intro"><div><p class="eyebrow">01 / 观物小游戏 · 鸟尊</p><h1>寻纹识器</h1><p>循一条线索，寻一处匠心。让目光走进青铜的细节。</p></div><div class="score" aria-label="探索进度"><strong id="score">0</strong><span> / 4 处</span><div class="score-track"><i id="score-bar"></i></div></div></div>
-<div class="game-layout"><div class="stage-wrap"><div class="game-stage" aria-label="鸟尊三维观察区"><div class="atmosphere" aria-hidden="true"></div><canvas aria-label="青铜鸟尊；开启旋转后可拖动观察"></canvas><div class="stage-caption">真实三维文物 · 点击金色序号寻找细节</div><div class="pins" id="pins"></div><div class="loading" role="status"><span class="load-text">正在载入文物</span><progress max="1" value="0" aria-label="模型加载进度"></progress><button class="retry" hidden>重新加载</button></div></div><div class="stage-tools"><div class="tool-buttons"><button class="subtle" id="rotate" aria-pressed="false">开启旋转 ↻</button><button class="subtle" id="reset-view">还原视角</button></div><p class="gesture" id="gesture">先读线索，再选择对应部位</p></div></div>
-<aside class="game-panel" id="game-panel" aria-label="寻纹识器游戏"><div class="panel-kicker"><span id="round">线索 01</span><span>寻找 · 发现 · 认识</span></div><h2 id="clue-title">层层相叠，铸铜为羽</h2><p class="clue" id="clue"></p><p class="mini-label">点击模型序号，或直接选择下方部位</p><div class="answer-grid" id="answers" aria-label="选择观察部位"></div><div class="feedback" id="feedback" role="status" aria-live="polite"><p>不计时，也不扣分。每一次观察，都是新的发现。</p></div><div class="panel-actions"><button class="subtle" id="hint">给我提示</button><button class="primary" id="next" disabled>下一条线索 ⟶</button></div><a href="./bird.html#detail" class="text-link">回到专题，细看摄影参考 ↗</a></aside></div>
-<div class="found-strip" id="found-strip" aria-label="已发现的细节"></div></main>
-<footer><span>晋阳考古・鸟尊互动工坊　<a href="./guardians-game.html">镇墓兽游戏 ↗</a></span><span>沿用已有数字模型；纹饰存在简化，细节可结合专题实拍观察。</span></footer>
-<dialog id="completion" aria-labelledby="completion-title"><button class="close" aria-label="关闭完成提示">×</button><p class="eyebrow">探索完成 · 4 / 4</p><div class="completion-emblem" aria-hidden="true">观物入微</div><h2 id="completion-title">一羽一纹，皆有匠心</h2><p>你找到了羽纹、提梁、器盖与鸟首。器用与审美，在一尊青铜中相遇。</p><div class="dialog-actions"><a class="primary" href="./bird.html#detail">继续看文物 ⟶</a><button class="subtle" id="replay">再玩一次</button><button class="subtle" id="poster-share">生成分享图</button></div><small id="poster-note" aria-live="polite"></small></dialog>
-<noscript>请启用 JavaScript 游玩，或<a href="./bird.html#detail">返回鸟尊专题阅读介绍</a>。</noscript></body></html>
+
+<link rel="stylesheet" href="./assets/RoomEnvironment-C-5DDag5.css">
+<link rel="stylesheet" href="./night/hall.css"><link rel="stylesheet" href="./night/quest.css">
+<script type="module" src="./night/quest.js"></script></head>
+<body class="quest" data-museum-room="bird">
+<header class="mast">
+<a href="./index.html?select=bird" class="identity"><img src="./night/emblem.svg" alt=""><span>晋阳考古<small>互动工坊</small></span></a>
+<nav><a href="./index.html?select=bird">返回展厅</a><a class="here" href="./index.html#workshop">互动工坊</a><a href="./index.html#book">集印册</a></nav>
+</header>
+<main class="quest-wrap">
+<section class="manual">
+<div class="kicker"><i></i>赵卿鸟尊　/　互动工坊</div>
+<h1>拼羽成尊</h1>
+<div class="chapters" aria-label="关卡进度"></div>
+<h2 id="theme"></h2>
+<p id="rules"></p>
+<div class="scoreline"><span id="count"></span><span id="steps"></span></div>
+<div class="tools"><button id="hint"></button><button id="restart">重新布局</button><button class="primary" id="advance" hidden>下一关 ⟶</button></div>
+<div class="other"><a href="./bird-study.html">三维挑战 · 寻纹识器 ↗</a><a href="./bird.html#detail">细看文物 ↗</a></div>
+</section>
+<section class="table" aria-label="拼羽成尊游戏区">
+<div id="frame"><div id="board"></div></div>
+<p id="feedback" role="status"></p>
+</section>
+</main>
+<dialog id="result" aria-labelledby="outcome"><button id="close" aria-label="关闭">×</button><div class="kicker">晋阳考古　/　互动工坊</div><h2 id="outcome"></h2><p id="fact"></p>
+<div id="prize"></div><div class="tools"><button id="proceed" class="primary"></button><button id="poster" hidden>保存纪念图</button></div>
+<p id="message" role="status"></p>
+<a href="./index.html#book">翻开集印册 ⟶</a></dialog></body></html>

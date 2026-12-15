@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061b1d"><title>鉴宝台 · 晋阳考古</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="晋阳考古・数字展厅">
+<meta property="og:title" content="鉴宝台 · 晋阳考古">
+<meta property="og:description" content="探纹寻宝与照影定姿：五件精修文物，两局鉴宝小游戏。">
+<meta property="og:url" content="https://chenzi1112.github.io/tiger-stove/lab.html">
+<meta property="og:image" content="https://chenzi1112.github.io/tiger-stove/og-lab.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="鉴宝台 · 晋阳考古">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="鉴宝台 · 晋阳考古">
+<meta name="twitter:description" content="探纹寻宝与照影定姿：五件精修文物，两局鉴宝小游戏。">
+<meta name="twitter:image" content="https://chenzi1112.github.io/tiger-stove/og-lab.jpg">
+
+<link rel="stylesheet" href="./assets/RoomEnvironment-C-5DDag5.css"><link rel="stylesheet" href="./night/hall.css"><link rel="stylesheet" href="./night/lab.css">
+<script type="module" src="./night/lab.js"></script></head>
+<body class="lab" data-museum-room="gallery">
+<header class="mast"><a class="identity" href="./"><img alt="" src="./night/emblem.svg"><span>晋阳考古<small>返回展厅</small></span></a>
+<nav><a id="hunt" href="?mode=hunt">探纹寻宝</a><a id="pose" href="?mode=pose">照影定姿</a></nav></header>
+<main class="desk">
+<section class="lens">
+ <div id="halo"></div><div id="floor"></div>
+ <canvas tabindex="0" aria-label="拖动或用方向键旋转文物，点击寻找部位"></canvas>
+ <div id="status" role="status">正在准备文物…</div>
+ <div class="adjust"><button id="less" aria-label="缩小">−</button><span id="ratio">100%</span><button id="more" aria-label="放大">＋</button><button id="reset">复位</button><button id="rake" aria-pressed="false">侧光</button></div>
+</section>
+<section class="guide">
+ <div class="round"><span id="title"></span><span id="steps"></span></div>
+ <h1></h1>
+ <div class="clue">
+ <figure><img id="sample" alt="本关参考图"><i></i></figure>
+ <div><small id="eyebrow"></small><h2></h2><p id="mission"></p></div>
+ </div>
+ <div class="readout"><div id="accuracy" hidden><span id="meter"></span></div><p id="info" aria-live="polite"></p></div>
+ <div class="buttons"><button class="primary" id="advance">查看提示</button><button id="help">提示</button><button id="again">重新开始</button></div>
+</section>
+</main>
+<dialog id="result"><div class="kicker">晋阳考古　·　鉴宝台</div><h2>五件皆识</h2><p id="summary"></p><div id="strip"></div><div class="finish"><a id="other"></a><button id="restart">再玩一次</button><a href="./">返回展厅</a></div></dialog>
+</body></html>

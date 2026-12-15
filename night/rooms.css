@@ -1,0 +1,80 @@
+@font-face{font-family:Brush;src:url(brush.woff) format("woff");font-display:swap}
+:root{--warm:#f2d599;--gold:#ebc684;--edge:#d9ac646b;--shade:#011719}
+body[data-museum-room=tiger]{--shade:#211411;--tint:sepia(.35) saturate(1.32)}
+body[data-museum-room=guardians]{--shade:#091320;--tint:hue-rotate(18deg)}
+[data-museum-ui=topic] .atmosphere{background:var(--shade)}
+.atmosphere:before,#viewer:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0314166b,transparent 70%),linear-gradient(0deg,#020e1180,transparent 24%),url(palace.webp) center/100% 100%;opacity:.86;filter:var(--tint,none);pointer-events:none;transition:opacity .75s}
+:is([data-position=detail],[data-position=value],[data-position=culture],.inspecting) .atmosphere:before{opacity:.37}
+.atmosphere .halo{background:radial-gradient(ellipse,#e9d98b21,transparent 66%)}
+.dust{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.dust i{background:#ffd781;box-shadow:0 0 5px #fdad48;border-radius:50%;width:2px;height:2px;position:absolute;animation:float 8s infinite linear;opacity:0}
+@keyframes float{45%{opacity:.85}to{translate:40px -120px;opacity:0}}
+body>header{background:linear-gradient(180deg,#051814fa,#081b19dd);border-bottom:1px solid var(--edge)}
+body>header nav a[aria-current]:before{content:"";position:absolute;bottom:-3px;left:50%;width:8px;height:8px;transform:rotate(45deg);background:var(--warm);box-shadow:0 0 12px #fcbf79}
+body>header nav a[aria-current]:after{background:linear-gradient(90deg,transparent,#eabd72,transparent)}
+#story .copy{text-shadow:0 2px 8px #030f15,0 4px 16px #01191d}
+#story #home h1,#story #closing h2,#title,.game-shell .intro h1{font-family:Brush,Songti SC,serif;font-weight:400;letter-spacing:.05em}
+#story #home h1{line-height:1.16}
+#story .copy .heading-accent{color:var(--warm)}
+[data-museum-ui] #story .chapter .copy>.eyebrow{color:#ffda92!important}
+[data-museum-ui] #story .chapter .copy>p:not(.eyebrow,.caption,.use-note,.photo-credit){color:#ede9d8}
+#story .copy .shortcut{color:#ffda98;margin-left:24px;letter-spacing:.08em;font:17px Songti SC,serif;white-space:nowrap}
+#story #home .button,#story #closing .button,#place:not(:disabled){background:linear-gradient(105deg,#ce9e55,#ffe1a5,#d7ab63);box-shadow:inset 0 0 0 3px #e3bb79,inset 0 0 0 4px #76542896;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);color:#241d0f;text-shadow:none;font-weight:600}
+#story #home .button:hover,#story #closing .button:hover,.shortcut:hover{filter:brightness(1.14)}
+.chapter-note{display:none}
+#story .about-link{color:#e4d9bf;background:none;border:0;border-bottom:1px solid #e6bb738c;padding:5px;margin:14px auto;font-size:14px;display:block}
+.next-room{display:flex;width:max-content;margin:2vh auto 0;align-items:center;gap:14px;color:var(--warm);letter-spacing:.1em;font:17px Songti SC,serif}
+.next-room img{width:58px}
+.bottom-bar,.chapter footer{color:#f3e5ca;text-shadow:0 1px 4px #000}
+.bottom-bar #scroll-hint{color:var(--warm)}
+.viewer-tools button,#story .copy .detail-links a{color:#f1d29c;border-color:var(--edge);background:#0c201fe0}
+[data-museum-ui=assembly] body,[data-museum-ui=game] body{background:linear-gradient(90deg,#071a1ad9,#0719167a),url(valley.webp) center/cover fixed}
+[data-museum-ui=assembly] main{grid-template-columns:clamp(320px,28vw,445px) 1fr}
+#viewer{isolation:isolate;background:#081d1d}#viewer:before{z-index:-1;opacity:.83}
+#title{font-size:clamp(32px,3.3vw,60px);margin:18px 0}
+[data-museum-ui=assembly] aside{background:#061614a8;border-right:1px solid var(--edge);padding:clamp(20px,3vw,52px)}
+[data-museum-ui=assembly] aside p{color:#d6dfd8}
+#pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 20px}
+#pieces button{font-size:15px;padding:12px 3px;margin:0}
+#pieces button[aria-pressed=true]{background:#805b2a99;color:#ffdf9e;border-color:#e0bc7d}
+aside progress{width:100%;height:6px;accent-color:#dfb879}
+#complete .fire{padding:11px 12px;border:1px solid var(--edge)}
+#complete{overflow:auto;max-height:87svh}
+.study-back{display:inline-block;margin:0 0 16px;color:#e1c285}
+.game-shell .game-stage .atmosphere:before{opacity:.6}
+.game-shell .game-panel{background:#071d1bde}
+@media(min-width:1050px){
+ #story #home .copy{padding-left:4.4vw;width:49%;max-width:none}
+ #story #home h1{font-size:clamp(63px,min(7vw,11.4vh),135px)}
+}
+@media(min-width:761px) and (max-width:1049px){
+ [data-museum-ui=topic] body>header nav{gap:14px}
+ [data-museum-ui=topic] body>header nav a{font-size:15px}
+ [data-museum-ui=topic] body>header .brand{font-size:18px}
+ .gallery-return{left:6px}
+ #story #home .button{padding-inline:14px;gap:12px;font-size:16px}
+ #story .copy .shortcut{font-size:14px;margin-left:12px}
+}
+@media(max-width:760px){
+ .atmosphere:before,#viewer:before{background-size:100% 100%,100% 100%,auto 100%;background-position:65% center;opacity:.68}
+ #story #home .copy .shortcut{font-size:14px;margin-left:18px}
+ #story #home h1{font-size:clamp(35px,5.9svh,52px)}
+ #story .next-room{font-size:14px;gap:8px;margin-top:10px}
+ .next-room img{width:40px}
+ #story .about-link{margin:8px auto}
+ [data-museum-ui=assembly] aside{padding:15px 20px}
+ #pieces{grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
+ #pieces button{font-size:13px}
+ #title{font-size:28px;margin:8px 0}
+}
+@media(prefers-reduced-motion:reduce){.dust{display:none}.atmosphere:before{transition:none}}
+html[data-museum-ui=assembly] body #title,html[data-museum-ui=game] .game-shell .intro h1{font:normal clamp(34px,3.3vw,60px)/1.26 Brush,serif}
+html[data-museum-ui=assembly] body #place:not(:disabled){background:linear-gradient(110deg,#d7af67,#ffe4ad,#d7af67);color:#281e11}
+html[data-museum-ui=game] .game-panel{padding:18px}
+[data-position=home]:not(.inspecting) .atmosphere:after{content:"";position:absolute;bottom:3%;height:11%;left:49%;width:43%;background:radial-gradient(ellipse,#020d0fbe,transparent 68%);pointer-events:none}
+#story .next-room,#story .about-link{margin-left:0}
+@media(max-width:760px){
+ [data-position=home]:not(.inspecting) .atmosphere:after{bottom:10%;left:14%;width:72%;height:8%}
+ #story .next-room,#story .about-link{margin:6px 0}
+ #story #home .copy .button{min-height:44px;font-size:15px;padding:7px 19px}
+}
