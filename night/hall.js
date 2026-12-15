@@ -126,8 +126,8 @@ function openPanel(type){
    const name=btn.dataset.art
    for(const b of panel.querySelectorAll('[data-art]'))b.setAttribute('aria-pressed',String(b===btn))
    $('#art').alt='墨见晋阳 · '+btn.textContent
-   $('#art').src='./posters/'+name+'.webp'
-   $('#save-art').href='./posters/'+name+'.jpg'
+   $('#art').src='./posters/'+name+'.webp?v=rth1'
+   $('#save-art').href='./posters/'+name+'.jpg?v=rth1'
    $('#save-art').download='墨见晋阳-'+btn.textContent+'.jpg'
   }
   for(const b of panel.querySelectorAll('[data-art]'))b.onclick=()=>setArt(b)
