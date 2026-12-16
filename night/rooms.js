@@ -1,4 +1,5 @@
 import {exhibits,gameLink,$,award,dust} from './shared.js'
+import {qualityTier} from './quality.js'
 const id=document.body.dataset.museumRoom
 const index=exhibits.findIndex(x=>x.id===id),item=exhibits[index],next=exhibits[(index+1)%3]
 if($('#story')){
@@ -10,13 +11,12 @@ if($('#story')){
   copy.append(shortcut)
   const quality=document.createElement('a')
   const target=new URL(location.href)
-  const hd=target.searchParams.get('quality')==='hd'
-  if(hd)target.searchParams.delete('quality')
-  else target.searchParams.set('quality','hd')
+  const hd=qualityTier()!=='quick'
+  target.searchParams.set('quality',hd?'quick':'hd')
   target.hash='home'
   quality.href=target.href
   quality.className='quality'
-  quality.textContent=hd?'返回流畅版':'查看高清模型'
+  quality.textContent=hd?'切换流畅版':'查看高清模型'
   quality.title=hd?'切换至轻量模型':'加载更多纹理与形制细节'
   $('#home .eyebrow').append(quality)
   const loading=$('#loading')

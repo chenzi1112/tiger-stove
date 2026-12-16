@@ -3,7 +3,7 @@
 body[data-museum-room=tiger]{--shade:#211411;--tint:sepia(.35) saturate(1.32)}
 body[data-museum-room=guardians]{--shade:#091320;--tint:hue-rotate(18deg)}
 [data-museum-ui=topic] .atmosphere{background:var(--shade)}
-.atmosphere:before,#viewer:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0314166b,transparent 70%),linear-gradient(0deg,#020e1180,transparent 24%),url(palace-screen.webp) center/100% 100%;opacity:.86;filter:var(--tint,none);pointer-events:none;transition:opacity .75s}
+.atmosphere:before,#viewer:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0314166b,transparent 70%),linear-gradient(0deg,#020e1180,transparent 24%),url(palace.webp) center/100% 100%;opacity:.86;filter:var(--tint,none);pointer-events:none;transition:opacity .75s}
 :is([data-position=detail],[data-position=value],[data-position=culture],.inspecting) .atmosphere:before{opacity:.37}
 .atmosphere .halo{background:radial-gradient(ellipse,#e9d98b21,transparent 66%)}
 .dust{position:fixed;inset:0;pointer-events:none;overflow:hidden}

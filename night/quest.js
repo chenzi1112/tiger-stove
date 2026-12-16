@@ -1,6 +1,6 @@
 import {exhibits,$,award,dust,motion} from './shared.js'
 import {playArtifactSound} from './audio.js'
-import {shareGamePoster} from './game-poster.js'
+
 const kind=document.body.dataset.museumRoom,bird=kind==='bird',item=exhibits.find(x=>x.id===kind)
 const stages=bird?[
  ['昂首 · 观其形','点击铜片，顺时针转动九十度。让鸟首朝左，双足朝下。','看弯曲的鸟喙和伸向前方的爪，鸟尊站稳了。鸟的轮廓藏着一件青铜酒器。','bird'],
@@ -209,8 +209,11 @@ $('#proceed').onclick=()=>{
 }
 $('#poster').onclick=async()=>{
  const btn=$('#poster');btn.disabled=true
- try{$('#message').textContent=await shareGamePoster({image:'./night/'+kind+'.webp',title:item.game,result:item.name+' · 三关完成',note:'集得「'+item.seal+'」印',filename:item.game+'-晋阳纪念图.png'})}
- catch{$('#message').textContent='纪念图生成失败，请重试。'}finally{btn.disabled=false}
+ try{
+ $('#message').textContent='正在生成纪念图…'
+ const {shareGamePoster}=await import('./game-poster-v1.js')
+ $('#message').textContent=await shareGamePoster({image:'./night/'+kind+'.webp',title:item.game,result:item.name+' · 三关完成',note:'集得「'+item.seal+'」印',filename:item.game+'-晋阳纪念图.png'})}
+ catch(err){console.warn(err);$('#message').textContent='纪念图生成失败，请重试。'}finally{btn.disabled=false}
 }
 dust()
 const record=resume()

@@ -1,3 +1,4 @@
+import {qualityTier} from './quality.js'
 import {$,dust,motion} from './shared.js'
 import {playArtifactSound} from './audio.js'
 dust()
@@ -64,9 +65,13 @@ async function begin(i){
  document.body.dataset.current=item.id
  message('正在读取本关参考图…')
  try{
-  if(!gl){const {viewer}=await import('./viewer.js?v=fast1');gl=viewer(canvas);scope=gl.optics()}
+  if(!gl){const {viewer}=await import('./viewer.js?v=hd1');gl=viewer(canvas);scope=gl.optics()}
   scope.sideLight(false);$('#rake').setAttribute('aria-pressed','false')
-  const model=await gl.load(item.id)
+  const tier=gl.tier(item.id)||qualityTier()
+  const model=await gl.load(item.id,undefined,undefined,tier).catch(error=>{
+   if(tier==='quick')throw error
+   return gl.load(item.id)
+  })
   sample.src=scope.make(model,hunt?item:{...item,pose:goal,spot:null,crop:null})
   sample.style.visibility='visible';status.hidden=true;canvas.style.opacity=1
   ready=true;busy=false;go.disabled=false

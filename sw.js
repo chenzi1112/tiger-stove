@@ -1,16 +1,20 @@
 // Release-scoped cache. Bump VERSION when replacing un-hashed files.
-const VERSION='fast-1'
+const VERSION='hd-1'
 const ASSETS='jinyang-assets-'+VERSION
 const PAGES='jinyang-pages-'+VERSION
 const scope=new URL(self.registration.scope)
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  const keys=await caches.keys()
+ // Keep the immutable GLB downloads when updating the UI.
+ if(keys.includes('jinyang-assets-fast-1')){
+  const prev=await caches.open('jinyang-assets-fast-1'), next=await caches.open(ASSETS)
+  for(const req of await prev.keys())if(req.url.startsWith(scope.href+'models/')&&req.url.endsWith('.glb')){
+   const res=await prev.match(req)
+   if(res)await next.put(req,res).catch(()=>{})
+  }
+ }
  await Promise.all(keys.filter(k=>/^jinyang-(assets|pages)-/.test(k)&&k!==ASSETS&&k!==PAGES).map(k=>caches.delete(k)))
- // Refresh only the exhibition posters, keeping all visited 3D models.
- const cache=await caches.open(ASSETS)
- const old=(await cache.keys()).filter(r=>r.url.startsWith(scope.href+'posters/')&&!r.url.endsWith('?v=rth1'))
- await Promise.all(old.map(r=>cache.delete(r)))
  await self.clients.claim()
 })()))
 self.addEventListener('fetch',event=>{
